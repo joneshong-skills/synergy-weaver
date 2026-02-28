@@ -77,8 +77,8 @@ Beyond automated proposals, apply these discovery heuristics:
 #### Heuristic 1: Workflow Chains
 If skill A produces output that skill B consumes, create a chain:
 - `playground` (visual config) → `frontend-design` (implementation)
-- `tdd-enforcer` (GREEN phase) → `code-review-interceptor` (checkpoint)
-- `four-step-debug` (FIX) → `tdd-enforcer` (regression test)
+- `tdd` (GREEN phase) → `code-review-interceptor` (checkpoint)
+- `four-step-debug` (FIX) → `tdd` (regression test)
 - `blueprint` (plan) → `executor` (implementation)
 - `brainstorming` (ideas) → `spec-kit` (specification)
 
@@ -109,7 +109,7 @@ Present proposals to the user as a table:
 | # | Type | Source → Target | Action | Priority |
 |---|------|----------------|--------|----------|
 | 1 | hook_chain | observability → PreCompact | Add bridge hook | high |
-| 2 | skill_chain | tdd-enforcer → code-review-interceptor | Add cross-ref | medium |
+| 2 | skill_chain | tdd → code-review-interceptor | Add cross-ref | medium |
 | 3 | launcher | cs + observability | Create cso command | medium |
 ```
 

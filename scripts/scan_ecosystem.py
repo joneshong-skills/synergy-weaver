@@ -72,13 +72,14 @@ def scan_skills() -> dict:
 
         content = skill_md.read_text()
 
-        # Check for Integration section
+        # Check for Integration section (handles variants like "## Integration with Other Skills")
         if re.search(r"^## Integration", content, re.MULTILINE):
             with_integration.append(name)
 
             # Extract cross-references from Integration section
+            # Match "## Integration" followed by optional suffix (e.g., " with Other Skills")
             integration_match = re.search(
-                r"^## Integration\n(.*?)(?=\n## |\Z)", content, re.MULTILINE | re.DOTALL
+                r"^## Integration[^\n]*\n(.*?)(?=\n## |\Z)", content, re.MULTILINE | re.DOTALL
             )
             if integration_match:
                 section = integration_match.group(1)
