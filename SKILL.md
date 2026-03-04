@@ -7,7 +7,7 @@ description: >-
   "hook up new plugin", "make tools work together", "synergy check",
   "integration audit", "連動檢查", or when new skills/tools/plugins
   are installed and need to be woven into the existing ecosystem.
-version: 0.1.0
+version: 0.2.0
 tools: Read, Write, Edit, Bash, Glob, Grep, Task
 argument-hint: "new tool/skill names to integrate, or 'audit' for full ecosystem scan"
 ---
@@ -18,6 +18,26 @@ Actively discover and create integrations between skills, agents, hooks, MCPs, a
 Not visualization (that's skill-graph). Not cleanup (that's skill-curator). This skill
 **builds the bridges** — creates hook chains, bridge scripts, cross-references, and launcher
 commands that make 1+1 > 2.
+
+## State Machine
+
+```
+  trigger ──► SCAN ──► PROPOSE ──► PRESENT ──► EXECUTE ──► VERIFY
+                │          │           │           │
+          (scan_ecosystem  │      (table of    (A) hook_chain addition
+           → 6 surfaces:   │       proposals:  (B) skill cross-reference
+           hooks/skills/   │       type/src/   (C) agent mapping update
+           agents/mcps/    │       target/     (D) launcher script
+           plugins/cli)    │       priority)   (E) triggers index rebuild
+                           │
+                    (heuristics:
+                     workflow chains /
+                     hook coverage /
+                     agent affinity /
+                     new tool checklist)
+
+  VERIFY: JSON valid → scripts executable → bidirectional refs → triggers count
+```
 
 ## Agent Delegation
 
