@@ -42,7 +42,7 @@ Examples:
 Combine multiple tools into one command (e.g., `cso` = observability + claude-squad).
 
 ### Pattern E: Triggers Index
-After skill changes: `python3 ~/.claude/data/skill-index/build-triggers.py`
+After skill changes: `~/.local/bin/python3 ~/.claude/data/skill-index/build-triggers.py`
 
 ## Ecosystem Health Metrics
 

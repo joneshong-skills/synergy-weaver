@@ -36,8 +36,8 @@ synergy-weaver audit
 synergy-weaver smart-search
 
 # 掃描並提出整合建議
-python3 ~/.claude/skills/synergy-weaver/scripts/scan_ecosystem.py \
-  | python3 ~/.claude/skills/synergy-weaver/scripts/propose_synergies.py
+~/.local/bin/python3 ~/.claude/skills/synergy-weaver/scripts/scan_ecosystem.py \
+  | ~/.local/bin/python3 ~/.claude/skills/synergy-weaver/scripts/propose_synergies.py
 ```
 
 ## 工作流程

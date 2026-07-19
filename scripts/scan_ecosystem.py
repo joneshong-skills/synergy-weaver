@@ -9,7 +9,6 @@ Each section includes counts and key identifiers for synergy analysis.
 """
 
 import json
-import os
 import re
 import subprocess
 import sys
@@ -158,7 +157,7 @@ def scan_cli_tools() -> dict:
     """Check which CLI tools are installed."""
     tools = {}
     for tool in ["cs", "recall", "bun", "claude", "codex", "gemini", "uv", "python3"]:
-        result = subprocess.run(["which", tool], capture_output=True, text=True)
+        result = subprocess.run(["/usr/bin/which", tool], capture_output=True, text=True)
         tools[tool] = result.returncode == 0
 
     return {"installed": [k for k, v in tools.items() if v]}
@@ -169,9 +168,7 @@ def find_unconnected() -> dict:
     skills_data = scan_skills()
     hooks_data = scan_hooks()
 
-    no_integration = [
-        s for s in skills_data["skills"] if s not in skills_data["with_integration"]
-    ]
+    no_integration = [s for s in skills_data["skills"] if s not in skills_data["with_integration"]]
 
     # Skills that are referenced by others but don't reference back
     all_refs = {}

@@ -36,8 +36,8 @@ synergy-weaver audit
 synergy-weaver smart-search
 
 # Scan and propose synergies
-python3 ~/.claude/skills/synergy-weaver/scripts/scan_ecosystem.py \
-  | python3 ~/.claude/skills/synergy-weaver/scripts/propose_synergies.py
+~/.local/bin/python3 ~/.claude/skills/synergy-weaver/scripts/scan_ecosystem.py \
+  | ~/.local/bin/python3 ~/.claude/skills/synergy-weaver/scripts/propose_synergies.py
 ```
 
 ## Workflow

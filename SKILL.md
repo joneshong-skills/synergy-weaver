@@ -1,15 +1,10 @@
 ---
 name: synergy-weaver
-description: >-
-  This skill should be used when the user asks to "integrate new tools",
-  "connect my skills", "weave synergies", "find integration points",
-  "整合工具", "串接技能", "技能連攜", "ecosystem integration",
-  "hook up new plugin", "make tools work together", "synergy check",
-  "integration audit", "連動檢查", or when new skills/tools/plugins
-  are installed and need to be woven into the existing ecosystem.
+description: "synergy, weaver, integration, integrate, tools, connect, skills, 整合工具, 串接技能, 技能連攜"
 version: 0.2.0
 tools: Read, Write, Edit, Bash, Glob, Grep, Task
 argument-hint: "new tool/skill names to integrate, or 'audit' for full ecosystem scan"
+disable-model-invocation: true
 ---
 
 # Synergy Weaver
@@ -74,7 +69,7 @@ be woven together:
 Run the ecosystem scanner to get a structured view of all integration surfaces:
 
 ```bash
-python3 ~/.claude/skills/synergy-weaver/scripts/scan_ecosystem.py
+~/.local/bin/python3 ~/.claude/skills/synergy-weaver/scripts/scan_ecosystem.py
 ```
 
 Returns JSON with: hooks (event types, scripts), skills (count, cross-refs, integration sections),
@@ -86,8 +81,8 @@ unconnected (skills without integration sections, one-way references).
 Pipe the scan into the proposal engine:
 
 ```bash
-python3 ~/.claude/skills/synergy-weaver/scripts/scan_ecosystem.py \
-  | python3 ~/.claude/skills/synergy-weaver/scripts/propose_synergies.py
+~/.local/bin/python3 ~/.claude/skills/synergy-weaver/scripts/scan_ecosystem.py \
+  | ~/.local/bin/python3 ~/.claude/skills/synergy-weaver/scripts/propose_synergies.py
 ```
 
 Returns proposals sorted by priority (high/medium/low) with specific actions.
@@ -187,14 +182,14 @@ Create a CLI launcher in `~/.local/bin/`:
 #### Pattern E: Triggers Index Rebuild
 After any skill changes:
 ```bash
-python3 ~/.claude/data/skill-index/build-triggers.py
+~/.local/bin/python3 ~/.claude/data/skill-index/build-triggers.py
 ```
 
 ### Phase 5: VERIFY — Test Everything
 
 Run verification checks:
 
-1. **JSON validation**: `python3 -c "import json; json.load(open(path))"`
+1. **JSON validation**: `~/.local/bin/python3 -c "import json; json.load(open(path))"`
 2. **Script executability**: `test -x script_path`
 3. **Cross-reference completeness**: Re-run `scan_ecosystem.py` and compare
 4. **Bidirectional check**: For each A→B reference, verify B→A exists
