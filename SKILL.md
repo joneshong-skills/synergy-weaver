@@ -4,7 +4,6 @@ description: "synergy, weaver, integration, integrate, tools, connect, skills, æ
 version: 0.2.0
 tools: Read, Write, Edit, Bash, Glob, Grep, Task
 argument-hint: "new tool/skill names to integrate, or 'audit' for full ecosystem scan"
-disable-model-invocation: true
 ---
 
 # Synergy Weaver
